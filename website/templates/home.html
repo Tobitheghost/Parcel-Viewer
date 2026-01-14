@@ -1,0 +1,48 @@
+{% extends "base.html"%}
+{% block title %} Home {% endblock %}
+
+{% block head %}
+<link rel="preload" href="{{url_for('static', filename='css/home.css')}}" as="style">
+<link rel="stylesheet" href="{{url_for('static', filename='css/home.css')}}">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<script src="{{url_for('static', filename='javascript/parcel_viewer.js')}}" defer></script>
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header" id="pageHeader">
+    <div class="background"></div>
+    <h1 class="hero-heading title">2021 Kansas City Property Viewer</h1>
+</section>
+
+<section class="text_input">
+    <article class="text_input_container">
+        <label class="title" for="addressInput">Search By Address:</label>
+        <div id="searchBox" class="input_text">
+            <input type="text" list="results" id="addressInput" name="address_input" placeholder="Enter House Numbers" autocomplete="off"/>
+            <div class="search-svg">
+                <svg id="searchSVG" class="icon search" width="800px" height="800px" viewBox="0 0 24 24" fill="none"><g id="SVGRepo_bgCarrier" stroke-width="0"/><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M15 10.5C15 12.9853 12.9853 15 10.5 15C8.01472 15 6 12.9853 6 10.5C6 8.01472 8.01472 6 10.5 6C12.9853 6 15 8.01472 15 10.5ZM14.1793 15.2399C13.1632 16.0297 11.8865 16.5 10.5 16.5C7.18629 16.5 4.5 13.8137 4.5 10.5C4.5 7.18629 7.18629 4.5 10.5 4.5C13.8137 4.5 16.5 7.18629 16.5 10.5C16.5 11.8865 16.0297 13.1632 15.2399 14.1792L20.0304 18.9697L18.9697 20.0303L14.1793 15.2399Z" fill="#000000"/></g></svg>
+                <svg id="cancelSVG" class="icon cancel" width="800px" height="800px" viewBox="0 0 512 512" version="1.1" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"/><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/><g id="SVGRepo_iconCarrier"> <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="work-case" fill="#000000" transform="translate(91.520000, 91.520000)"> <polygon id="Close" points="328.96 30.2933333 298.666667 1.42108547e-14 164.48 134.4 30.2933333 1.42108547e-14 1.42108547e-14 30.2933333 134.4 164.48 1.42108547e-14 298.666667 30.2933333 328.96 164.48 194.56 298.666667 328.96 328.96 298.666667 194.56 164.48"> </polygon> </g> </g> </g></svg>
+            </div>
+            <div id="searchResults" class="results hidden">
+                
+            </div>
+        </div>
+    </article>
+    <article id="inertBackground" class="inert-background hidden"></article>
+
+    <article id="searchOutputWrapper" class="text_search_output empty">
+        <div id="searchOutput" class="search_output">
+            <p>No Address Entered</p>
+        </div>
+    </article>
+</section>
+
+<section class="map_info_container">
+        <article id="map"></article>
+</section>
+
+{% endblock %}
